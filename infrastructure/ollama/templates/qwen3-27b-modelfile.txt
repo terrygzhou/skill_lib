@@ -1,0 +1,8 @@
+FROM qwen3.6:27b
+
+PARAMETER num_ctx 131072
+PARAMETER num_gpu 99
+PARAMETER temperature 0.8
+PARAMETER num_predict -1
+PARAMETER repeat_penalty 1.1
+PARAMETER use_mlock true

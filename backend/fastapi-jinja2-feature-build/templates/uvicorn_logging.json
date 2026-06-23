@@ -1,0 +1,47 @@
+{
+    "version": 1,
+    "disable_existing_loggers": false,
+    "formatters": {
+        "default": {
+            "format": "%(asctime)s %(levelname)s %(message)s"
+        }
+    },
+    "handlers": {
+        "stdout": {
+            "class": "logging.StreamHandler",
+            "formatter": "default",
+            "stream": "ext://sys.stdout"
+        },
+        "file": {
+            "class": "logging.handlers.RotatingFileHandler",
+            "formatter": "default",
+            "filename": "/app/logs/admin.log",
+            "maxBytes": 10485760,
+            "backupCount": 5
+        },
+        "error_file": {
+            "class": "logging.handlers.RotatingFileHandler",
+            "formatter": "default",
+            "filename": "/app/logs/admin-error.log",
+            "maxBytes": 5242880,
+            "backupCount": 3,
+            "level": "ERROR"
+        }
+    },
+    "loggers": {
+        "uvicorn.error": {
+            "handlers": ["stdout", "file", "error_file"],
+            "level": "INFO",
+            "propagate": false
+        },
+        "uvicorn.access": {
+            "handlers": ["stdout", "file"],
+            "level": "INFO",
+            "propagate": false
+        }
+    },
+    "root": {
+        "handlers": ["stdout", "file", "error_file"],
+        "level": "INFO"
+    }
+}

@@ -1,0 +1,4 @@
+FROM python:3.12-slim
+RUN pip install --no-cache-dir aiohttp
+COPY responses_middleware.py /app/responses_middleware.py
+CMD ["python", "/app/responses_middleware.py", "--port", "8082", "--upstream", "http://litellm:4000"]
